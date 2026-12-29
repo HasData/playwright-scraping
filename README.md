@@ -6,6 +6,10 @@
 
 This repository contains practical web scraping examples using **[Playwright](https://playwright.dev/)** in both **Python** and **Node.js**. It’s organized to take you from the basics to the advanced techniques.
 
+Alongside the local Playwright examples, `benchmark/example-hasdata.mjs` fetches a JavaScript page with the [HasData Web Scraping API](https://hasdata.com/apis/web-scraping-api?utm_source=github&utm_medium=syndication&utm_campaign=scraping-playwright-and-python&utm_content=playwright-scraping-readme-link) and extracts the quotes with Cheerio, with no local browser.
+
+[Get an API key](https://app.hasdata.com/sign-up?utm_source=github&utm_medium=syndication&utm_campaign=scraping-playwright-and-python&utm_content=playwright-scraping-readme-link) · [API documentation](https://docs.hasdata.com/apis/web-scraping-api/quickstart?utm_source=github&utm_medium=syndication&utm_campaign=scraping-playwright-and-python&utm_content=playwright-scraping-readme-link)
+
 
 ## Table of Contents
 
