@@ -9,7 +9,7 @@ const { chromium } = require('playwright');
     },
   });
   const page = await context.newPage();
-  await page.goto('https://example.com');
+  await page.goto('https://the-internet.herokuapp.com/basic_auth');
   console.log(await page.content());
   await browser.close();
 })();

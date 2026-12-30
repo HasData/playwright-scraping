@@ -1,6 +1,6 @@
 # Playwright Web Scraping Examples (Python & Node.js)
 
-![Python 3.7 or newer badge](https://img.shields.io/badge/python-3.7+-blue) ![Node.js 18 or newer badge](https://img.shields.io/badge/node.js-18+-green) ![Playwright version badge](https://img.shields.io/badge/playwright-1.43.0-blueviolet)
+![Python 3.10 or newer badge](https://img.shields.io/badge/python-3.10+-blue) ![Node.js 20 or newer badge](https://img.shields.io/badge/node.js-20+-green)
 
 [![HasData, the web scraping API some examples call](banner.png)](https://hasdata.com/?utm_source=github&utm_medium=syndication&utm_campaign=scraping-playwright-and-python&utm_content=playwright-scraping-readme)
 
@@ -15,7 +15,7 @@ Alongside the local Playwright examples, `benchmark/example-hasdata.mjs` fetches
 
 1. [Requirements](#requirements)
 2. [Project Structure](#project-structure)
-3. [Web Scraping With Playwright](#scripts)
+3. [Web Scraping With Playwright](#basics)
    - [Basics](#basics)
    - [Scraping](#scraping)
    - [Selectors](#selectors)
@@ -24,10 +24,12 @@ Alongside the local Playwright examples, `benchmark/example-hasdata.mjs` fetches
    - [Auth](#auth)
    - [Browser](#browser)
    - [Errors](#errors)
+   - [Debug](#debug)
+4. [Benchmark](#benchmark)
 
 ## Requirements
 
-**Python 3.7+ or Node.js 18+**
+**Python 3.10+ or Node.js 20+**
 
 Install Playwright for the language you use.
 
@@ -48,12 +50,13 @@ The package installs first, browsers arrive with `npx playwright install`.
 
 ```
 npm install playwright
+npx playwright install
 ```
 
 After that the example scripts run with plain `node` and `python`.
 
 ## Project Structure
-The project is organized into two main folders, one for Python scripts and one for Node.js. Both have identical folder structures and contain the same functionality, but in different languages (Python for python/ and Node.js for node/).
+The project is organized into two main folders, one for Python scripts and one for Node.js. Both have the same folder structure and contain the same functionality, but in different languages (Python in `Python/`, Node.js in `NodeJS/`). The only difference is the name of the save-data folder, `Python/save data/` and `NodeJS/data/`.
 ```
 .
 ├── Python/
@@ -103,7 +106,7 @@ The project is organized into two main folders, one for Python scripts and one f
 │       ├── pause_script.py
 │       └── debug_console.py
 ├── NodeJS/
-│   └── [Same folder structure with .js equivalents]
+│   └── [Same folder structure with .js equivalents, save data/ is data/]
 ```
 
 Each script demonstrates a specific feature of Playwright and can be run independently.
@@ -147,12 +150,8 @@ If you want to learn how to build the similar scrapers step by step, check out t
 
 Alternatively, you can use the no-code scrapers and APIs to quickly extract structured data from Amazon:
 
-- [Amazon Search Results](https://hasdata.com/scrapers/amazon-search-results?utm_source=github&utm_medium=syndication&utm_campaign=scraping-playwright-and-python&utm_content=playwright-scraping-readme)  
-- [Amazon Product Info](https://hasdata.com/scrapers/amazon-product?utm_source=github&utm_medium=syndication&utm_campaign=scraping-playwright-and-python&utm_content=playwright-scraping-readme)  
-- [Amazon Reviews](https://hasdata.com/scrapers/amazon-reviews?utm_source=github&utm_medium=syndication&utm_campaign=scraping-playwright-and-python&utm_content=playwright-scraping-readme)  
-- [Amazon Bestsellers](https://hasdata.com/scrapers/amazon-bestsellers?utm_source=github&utm_medium=syndication&utm_campaign=scraping-playwright-and-python&utm_content=playwright-scraping-readme)  
-- [Amazon Customer FAQs](https://hasdata.com/scrapers/amazon-customer-faqs?utm_source=github&utm_medium=syndication&utm_campaign=scraping-playwright-and-python&utm_content=playwright-scraping-readme)  
-- [Amazon Price Tracker](https://hasdata.com/scrapers/amazon-price?utm_source=github&utm_medium=syndication&utm_campaign=scraping-playwright-and-python&utm_content=playwright-scraping-readme)
+- [Amazon Scraper](https://hasdata.com/scrapers/amazon?utm_source=github&utm_medium=syndication&utm_campaign=scraping-playwright-and-python&utm_content=playwright-scraping-readme), no-code  
+- [Amazon API](https://hasdata.com/apis/amazon-api?utm_source=github&utm_medium=syndication&utm_campaign=scraping-playwright-and-python&utm_content=playwright-scraping-readme)
 
 
 ## Selectors
@@ -222,6 +221,8 @@ The table below lists the main commands for that.
 | Save PDF | `await page.pdf(path="output.pdf")` | `await page.pdf({ path: 'output.pdf' })` |
 
 PDF export works only in headless Chromium.
+
+`download_files` is a template: replace `URL` with the page that holds the file and `Selector` with the download link's selector before running it.
 
 ## Auth
 
@@ -314,9 +315,9 @@ The `benchmark/` folder holds the measurement scripts behind [our JavaScript scr
 |---|---|---|
 | Parse and extract, 49 KB static page, median of 20 | `bench-parse.mjs` | Cheerio 9.7 ms and 27.6 MB heap, jsdom 57.2 ms and 81.9 MB |
 | Cold start and browser RSS, median of 5 | `bench-browser-mem.mjs` | Playwright 245 ms and 165 MB, Puppeteer 789 ms and 424 MB |
-| Detection rows on `bot.sannysoft.com` | `bench-sannysoft.mjs` | default Chromium fails 5 of 19, with the stealth plugin 0 of 20 |
+| Detection rows on `bot.sannysoft.com` | `bench-sannysoft.mjs` | default Chromium fails 5 of 20 (plus 1 warning), with the stealth plugin 0 of 20 |
 
-Each script prints the numbers and writes the raw JSON. Run them with `node --expose-gc bench-parse.mjs` (the flag makes heap deltas honest) and plain `node` for the other two.
+Each script prints the numbers and writes the raw JSON. Install their dependencies with `cd benchmark && npm install`, then run them with `node --expose-gc bench-parse.mjs` (the flag makes heap deltas honest) and plain `node` for the other two.
 
 ## Disclaimer
 

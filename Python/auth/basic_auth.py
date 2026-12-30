@@ -6,6 +6,6 @@ with sync_playwright() as p:
         http_credentials={"username": "admin", "password": "admin"}
     )
     page = context.new_page()
-    page.goto("https://example.com/")
+    page.goto("https://the-internet.herokuapp.com/basic_auth")
     print(page.content())
     browser.close()
